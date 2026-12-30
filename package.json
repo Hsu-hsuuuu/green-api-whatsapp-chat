@@ -18,8 +18,11 @@
   },
   "dependencies": {
     "@tanstack/react-query": "^5.109.0",
+    "formik": "^2.4.9",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "styled-components": "^6.7.0",
+    "yup": "^1.7.1",
     "zustand": "^5.1.1"
   },
   "devDependencies": {

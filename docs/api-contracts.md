@@ -4,7 +4,7 @@
 
 ## Соединение
 
-Использовать [хост из кабинета](https://green-api.com/docs/api/recommendations/using-green-api-hosts/). Для проверенного инстанса разрешён точный origin `https://7107.api.greenapi.com`. Для других кластеров сверить адрес и явно дополнить список. Не вычислять хост по idInstance. Не отправлять токен на произвольный URL. Исключить userinfo, пути кроме корня, query, fragment и редиректы. Базовые поля формы — idInstance и apiTokenInstance.
+Форма принимает ID инстанса и токен API. Проверенный адрес — `https://7107.api.greenapi.com`. Если в кабинете указан другой [хост GREEN-API](https://green-api.com/docs/api/recommendations/using-green-api-hosts/), перед запуском укажите его точный HTTPS-адрес в `src/config/api.ts` и перезапустите Vite. Не добавляйте в конфигурацию токен или ID. Не вычислять хост по ID. Не принимать адрес из формы или URL страницы. Запрещены редиректы.
 
 Формат пути — `/waInstance{idInstance}/{method}/{apiTokenInstance}`. Проверять и кодировать сегменты, не журналировать URL. Клиент проверяет HTTP-статус и валидирует нужные поля из unknown. В ошибках не возвращать ответ API, токен или адрес запроса.
 

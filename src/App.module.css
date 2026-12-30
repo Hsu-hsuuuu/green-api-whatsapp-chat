@@ -1,7 +1,0 @@
-.app {
-  display: grid;
-  min-height: 90dvh;
-  place-items: center;
-  font-family: system-ui, sans-serif;
-  color: #183c34;
-}

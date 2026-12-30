@@ -18,9 +18,9 @@ See [architecture decisions](design.md) and [browser checks](../../../docs/prefl
 
 ## 2. Session / API
 
-- [ ] 2.1 Implement HTTPS trusted-origin URL construction, fetch client with cancellation, method-specific timeout, guarded parsing and redacted errors.
-- [ ] 2.2 Use React Query over Fetch for explicit connection with no credential caching or replay. Implement state/settings contracts; form validation, connect flow with authorized WhatsApp HTTP configuration, loading/failures; no automatic instance mutation.
-- [ ] 2.3 Isolate credentials and session lifetime; local disconnect aborts requests, resets state; document separate instance/one tab/memory limitation before connect.
+- [x] 2.1 Implement HTTPS trusted-origin URL construction, fetch client with cancellation, method-specific timeout, guarded parsing and redacted errors.
+- [x] 2.2 Use React Query over Fetch for explicit connection with no credential caching or replay. Implement state/settings contracts; form validation, connect flow with authorized WhatsApp HTTP configuration, loading/failures; no automatic instance mutation.
+- [x] 2.3 Isolate credentials and session lifetime; local disconnect aborts requests, resets state; document separate instance/one tab/memory limitation before connect.
 - [ ] 2.4 Test malformed response, wrong creds, notAuthorized, blocked/suspended, CORS-like failure, configuration mismatch, malicious host, stale results/disconnect.
 
 ## 3. Create chat / send
