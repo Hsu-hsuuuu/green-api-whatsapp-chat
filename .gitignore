@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+*.log
+*.tsbuildinfo
+.DS_Store
+.env*
+!.env.example
+*.local
+
+# Private assignment document
+Тестовое задание на должность*React*.pdf

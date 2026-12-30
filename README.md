@@ -1,0 +1,40 @@
+# WhatsApp Chat · GREEN-API
+
+React-приложение для обмена текстовыми сообщениями в личных чатах WhatsApp через GREEN-API.
+
+**Статус.** Подготовлены стартовая страница, окружение и спецификации. Отправка и получение сообщений проверены отдельно от приложения. Интеграция с интерфейсом ещё не реализована.
+
+## Локальный запуск
+
+Проверено с Node.js 22.22.2 и npm 10.9.7. Если установлен nvm, выполните `nvm use` в корне проекта.
+
+```sh
+npm ci
+npm run dev
+```
+
+Откройте адрес из вывода Vite. Для стартовой страницы и автоматических тестов ключи GREEN-API не требуются.
+
+## Спецификации
+
+В проекте используется Spec-Driven Development (SDD). В OpenSpec описаны [границы проекта](openspec/changes/whatsapp-text-chat/proposal.md), [архитектурные решения](openspec/changes/whatsapp-text-chat/design.md) и [план реализации](openspec/changes/whatsapp-text-chat/tasks.md).
+
+| Область                                                                        | Поведение                                        |
+| ------------------------------------------------------------------------------ | ------------------------------------------------ |
+| [Сессия](openspec/changes/whatsapp-text-chat/specs/session/spec.md)            | Подключение инстанса и завершение сессии         |
+| [Чаты](openspec/changes/whatsapp-text-chat/specs/chat/spec.md)                 | Поиск по номеру и отправка текста                |
+| [Уведомления](openspec/changes/whatsapp-text-chat/specs/notifications/spec.md) | Получение ответов и подтверждение обработки      |
+| [Интерфейс](openspec/changes/whatsapp-text-chat/specs/chat-ui/spec.md)         | Адаптивная вёрстка, доступность и обратная связь |
+
+Дополнительно — [контракты API](docs/api-contracts.md), [результаты проверки в браузере](docs/preflight.md) и [соглашения по компонентам](docs/component-style.md).
+
+## Проверки
+
+```sh
+npm run spec:validate
+npm run typecheck
+npm run lint
+npm run format:check
+npm run test:run
+npm run build
+```
