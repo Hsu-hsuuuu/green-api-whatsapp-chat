@@ -1,6 +1,7 @@
 import { createStore } from 'zustand';
 
 import type { IRecipient } from '@/api/chat/types';
+import type { IncomingText } from '@/services/notifications';
 
 export interface IOutgoing {
   direction: 'outgoing';
@@ -12,10 +13,13 @@ export interface IOutgoing {
   error?: string;
 }
 
+export type IMessage =
+  IOutgoing | (IncomingText & { direction: 'incoming'; id: string; status?: never; error?: never });
+
 export interface IChat extends IRecipient {
   draft: string;
   revision: number;
-  messages: IOutgoing[];
+  messages: IMessage[];
 }
 
 interface IChatStore {
@@ -24,12 +28,13 @@ interface IChatStore {
   select: (id: string | null) => void;
   open: (recipient: IRecipient) => void;
   edit: (id: string, draft: string) => void;
-  append: (id: string, message: IOutgoing) => void;
+  receive: (message: IncomingText) => void;
+  append: (id: string, message: IMessage) => void;
   finish: (id: string, message: IOutgoing, revision: number) => void;
 }
 
 export const createChatStore = () =>
-  createStore<IChatStore>(set => {
+  createStore<IChatStore>((set, get) => {
     const update = (id: string, change: (chat: IChat) => IChat) =>
       set(({ chats }) => ({
         chats: chats.map(chat => (chat.chatId === id ? change(chat) : chat)),
@@ -53,6 +58,18 @@ export const createChatStore = () =>
           };
         }),
       edit: (id, draft) => update(id, chat => ({ ...chat, draft, revision: chat.revision + 1 })),
+      receive: message => {
+        const { chats, append } = get();
+        const chat = chats.find(
+          item => item.chatId === message.sourceChatId || item.lid === message.sourceChatId,
+        );
+        if (!chat || chat.messages.some(item => item.idMessage === message.idMessage)) return;
+        append(chat.chatId, {
+          ...message,
+          direction: 'incoming',
+          id: 'incoming-' + message.idMessage,
+        });
+      },
       append: (id, message) =>
         set(({ chats }) => {
           const chat = chats.find(item => item.chatId === id);

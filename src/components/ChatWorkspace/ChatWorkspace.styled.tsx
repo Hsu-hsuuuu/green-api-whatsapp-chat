@@ -7,6 +7,9 @@ export const Workspace = styled.section<{ $active: boolean }>`
   display: grid;
   grid-template-columns: clamp(270px, 31%, 340px) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
+  &:has(> section) {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
   background: ${({ theme }) => theme.colors.surface};
   border-radius: 20px;
   overflow: hidden;
@@ -116,4 +119,21 @@ export const Welcome = styled.article`
   gap: 16px;
   background: linear-gradient(130deg, #d1eeed, #e0e6ff);
   color: #345375;
+`;
+
+export const Notice = styled.section`
+  grid-column: 1/-1;
+  padding: 10px 14px;
+  font-size: 14px;
+  background: #fff1d2;
+  color: #663c09;
+`;
+
+export const Resume = styled.button`
+  cursor: pointer;
+  color: inherit;
+  background: none;
+  border: none;
+  text-decoration: underline;
+  font-weight: 600;
 `;

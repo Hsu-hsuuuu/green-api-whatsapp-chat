@@ -12,6 +12,8 @@ import {
   Footer,
   Header,
   Logout,
+  Notice,
+  Resume,
   Sidebar,
   Title,
   Welcome,
@@ -24,7 +26,16 @@ interface IChatWorkspace {
 
 export const ChatWorkspace: FC<IChatWorkspace> = ({ onDisconnect }) => {
   const [creating, setCreating] = useState(false);
-  const { chats, selected, select, createChat, edit, sendDraft, isChecking } = useChats();
+  const {
+    notifications: { health, resume },
+    chats,
+    selected,
+    select,
+    createChat,
+    edit,
+    sendDraft,
+    isChecking,
+  } = useChats();
   const handleCreate = async (phone: string) => {
     await createChat(phone);
     setCreating(false);
@@ -32,6 +43,12 @@ export const ChatWorkspace: FC<IChatWorkspace> = ({ onDisconnect }) => {
 
   return (
     <Workspace $active={Boolean(selected)}>
+      {health && (
+        <Notice role="status">
+          {health.message}
+          {health.stopped && <Resume onClick={resume}>Возобновить</Resume>}
+        </Notice>
+      )}
       <Sidebar>
         <Header>
           <Title>Чаты</Title>

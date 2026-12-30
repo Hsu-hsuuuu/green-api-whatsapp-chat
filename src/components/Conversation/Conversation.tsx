@@ -50,12 +50,12 @@ export const Conversation: FC<IConversation> = ({ chat, onBack, onEdit, onSend }
       </Header>
       <History ref={history} role="log" aria-label="Переписка">
         {!messages.length && <Hint>Напишите первое сообщение</Hint>}
-        {messages.map(({ id, text, timestamp, status, error }) => (
-          <Bubble key={id}>
+        {messages.map(({ id, text, timestamp, status, error, direction }) => (
+          <Bubble key={id} $incoming={direction === 'incoming'}>
             {text}
             <Meta>
               {time.format(timestamp)}
-              <MessageStatusIcon status={status} label={statuses[status]} />
+              {status && <MessageStatusIcon status={status} label={statuses[status]} />}
             </Meta>
             {error && <Warning role="alert">{error}</Warning>}
           </Bubble>

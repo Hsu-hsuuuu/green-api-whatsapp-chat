@@ -32,10 +32,10 @@ See [architecture decisions](design.md) and [browser checks](../../../docs/prefl
 
 ## 4. Notification loop
 
-- [ ] 4.1 Implement sequential ReceiveNotification/processing/DeleteNotification service; session/cancellation and single-loop guard; runtime validate text event variants; intentional ignores and dedup.
-- [ ] 4.2 Implement backoff/stop/manual reconnect and ack failure handling, preserving same-session dedup state; safe error UI independent of send operations.
+- [x] 4.1 Implement sequential ReceiveNotification/processing/DeleteNotification service; session/cancellation and single-loop guard; runtime validate text event variants; intentional ignores and dedup.
+- [x] 4.2 Implement backoff/stop/manual reconnect and ack failure handling, preserving same-session dedup state; safe error UI independent of send operations.
 - [ ] 4.3 Test exact order, both empty forms, wrong instance, supported/ignored events, inactive chat, duplicates, malformed envelope/body, ack result false/error, backoff, permanent errors, disconnect during receive/ack/sleep, StrictMode rapid restart and old-session event prevention.
-- [ ] 4.4 Review receive and acknowledgement ordering under cancellation.
+- [x] 4.4 Review receive and acknowledgement ordering under cancellation.
 
 ## 5. UX / acceptance / release
 

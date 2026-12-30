@@ -46,12 +46,13 @@ export const Hint = styled.p`
   color: #345375;
 `;
 
-export const Bubble = styled.div`
+export const Bubble = styled.div<{ $incoming: boolean }>`
+  align-self: ${({ $incoming }) => ($incoming ? 'flex-start' : 'flex-end')};
   max-width: 85%;
   padding: 12px 16px;
-  border-radius: 18px 18px 4px 18px;
-  background: #2257c7;
-  color: white;
+  border-radius: 18px 18px ${({ $incoming }) => ($incoming ? '18px 4px' : '4px 18px')};
+  background: ${({ $incoming }) => ($incoming ? 'white' : '#2257c7')};
+  color: ${({ $incoming }) => ($incoming ? '#172945' : 'white')};
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 `;
@@ -62,7 +63,7 @@ export const Meta = styled.small`
   justify-content: flex-end;
   gap: 4px;
   margin-top: 6px;
-  color: #e3ecff;
+  opacity: 0.88;
 `;
 
 export const Composer = styled.form`

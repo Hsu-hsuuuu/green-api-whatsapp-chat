@@ -8,12 +8,15 @@ import type { IOutgoing } from '@/store/chat';
 import { createChatStore } from '@/store/chat';
 import { useSessionStore } from '@/store/session';
 
+import { useNotifications } from './useNotifications';
+
 export const maxMessageLength = 20000;
 
 export const useChats = () => {
   const credentials = useSessionStore(state => state.credentials);
   const [store] = useState(createChatStore);
-  const { chats, selectedId, select, open, edit, append, finish } = useStore(store);
+  const { chats, selectedId, select, open, edit, append, finish, receive } = useStore(store);
+  const notifications = useNotifications(credentials, receive);
   const selected = chats.find(chat => chat.chatId === selectedId);
   const lookup = useRef<AbortController | null>(null);
   const [sending] = useState(() => new Map<string, AbortController>());
@@ -110,6 +113,7 @@ export const useChats = () => {
   };
 
   return {
+    notifications,
     chats,
     selected,
     select,
