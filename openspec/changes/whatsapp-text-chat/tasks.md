@@ -25,10 +25,10 @@ See [architecture decisions](design.md) and [browser checks](../../../docs/prefl
 
 ## 3. Create chat / send
 
-- [ ] 3.1 Implement phone normalization and validation; CheckWhatsapp with string chatId, existsWhatsapp, linked @lid and limit errors; duplicate chats select existing canonical chatId.
-- [ ] 3.2 Implement chat selection and plain-text composer with empty/length validation and captured session/chat; show pending/accepted/error/unknown and keep draft appropriately.
+- [x] 3.1 Implement phone normalization and validation; CheckWhatsapp with string chatId, existsWhatsapp, linked @lid and limit errors; duplicate chats select existing canonical chatId.
+- [x] 3.2 Implement chat selection and plain-text composer with empty/length validation and captured session/chat; show pending/accepted/error/unknown and keep draft appropriately.
 - [ ] 3.3 Test normalized request, unconfirmed recipient, malformed response, duplicate phone/chatId, limits, send success/error/uncertain result, no auto retry, rapid submits, switch/disconnect during request, multiline/emoji.
-- [ ] 3.4 Review message routing and draft isolation when switching chats.
+- [x] 3.4 Review message routing and draft isolation when switching chats.
 
 ## 4. Notification loop
 

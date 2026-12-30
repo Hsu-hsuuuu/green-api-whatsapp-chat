@@ -6,6 +6,8 @@ import tseslint from 'typescript-eslint';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 
+const beforeReturn = { blankLine: 'always', prev: '*', next: 'return' };
+
 export default defineConfig([
   globalIgnores(['dist']),
   {
@@ -23,10 +25,21 @@ export default defineConfig([
       globals: globals.browser,
     },
     rules: {
+      'padding-line-between-statements': ['error', beforeReturn],
       'no-console': ['warn', { allow: ['warn', 'error'] }],
       '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
       'simple-import-sort/imports': 'error',
       'simple-import-sort/exports': 'error',
+    },
+  },
+  {
+    files: ['**/*.styled.{ts,tsx}'],
+    rules: {
+      'padding-line-between-statements': [
+        'error',
+        beforeReturn,
+        { blankLine: 'always', prev: '*', next: 'export' },
+      ],
     },
   },
 ]);

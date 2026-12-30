@@ -3,6 +3,12 @@ import { apiOrigin } from '@/config/api';
 import { instanceIdPattern, tokenPattern } from './session/credentials';
 import type { ICredentials } from './session/types';
 
+export class UnknownSendError extends Error {
+  constructor() {
+    super('Отправка не подтверждена. Повтор может создать дубликат.');
+  }
+}
+
 export const invalidResponse = 'Неожиданный ответ GREEN-API. Повторите попытку позже.';
 const invalidCredentials = 'Проверьте ID инстанса и токен API.';
 
@@ -10,13 +16,15 @@ const safeRequestError = (error: unknown, signal: AbortSignal, timeout: AbortSig
   if (signal.aborted) return new Error('Подключение отменено.');
   if (timeout.aborted) return new Error('GREEN-API не ответил вовремя. Повторите попытку.');
   if (error instanceof SyntaxError) return new Error(invalidResponse);
+
   return new Error('Нет связи с GREEN-API. Проверьте сеть и адрес API в кабинете.');
 };
 
 export const apiClient = async (
   { idInstance, apiTokenInstance }: ICredentials,
-  method: 'getStateInstance' | 'getSettings',
+  method: 'getStateInstance' | 'getSettings' | 'checkWhatsapp' | 'sendMessage',
   signal: AbortSignal,
+  payload?: { chatId: string; message?: string },
 ) => {
   if (!instanceIdPattern.test(idInstance) || !tokenPattern.test(apiTokenInstance)) {
     throw new Error(invalidCredentials);
@@ -30,6 +38,9 @@ export const apiClient = async (
 
   try {
     response = await fetch(url, {
+      method: payload ? 'POST' : 'GET',
+      headers: payload ? { 'Content-Type': 'application/json' } : undefined,
+      body: payload ? JSON.stringify(payload) : undefined,
       signal: requestSignal,
       redirect: 'error',
       cache: 'no-store',
@@ -38,11 +49,17 @@ export const apiClient = async (
     });
     if (response.ok) body = await response.json();
   } catch (error) {
-    throw safeRequestError(error, signal, timeout);
+    const failure =
+      method === 'sendMessage' ? new UnknownSendError() : safeRequestError(error, signal, timeout);
+    throw failure;
   }
 
+  if (method === 'sendMessage' && (response.status >= 500 || response.status === 408))
+    throw new UnknownSendError();
+  if (response.status === 400 && payload) throw new Error('Проверьте номер и данные запроса.');
   if ([400, 401, 403, 404].includes(response.status)) throw new Error(invalidCredentials);
   if (response.status === 429) throw new Error('Слишком много запросов. Попробуйте позже.');
   if (!response.ok) throw new Error('Сервис GREEN-API недоступен. Повторите попытку позже.');
+
   return body;
 };

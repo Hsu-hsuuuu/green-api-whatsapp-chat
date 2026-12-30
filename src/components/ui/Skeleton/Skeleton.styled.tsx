@@ -1,5 +1,6 @@
 import styled, { keyframes } from 'styled-components';
 const pulse = keyframes`50%{opacity:.45}`;
+
 export const Skeleton = styled.span.attrs({ 'aria-hidden': true })<{
   $width?: string;
   $height?: string;

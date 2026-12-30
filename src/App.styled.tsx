@@ -1,6 +1,8 @@
 import styled from 'styled-components';
+
 export const Container = styled.main`
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   min-height: 100dvh;
   padding: 16px;

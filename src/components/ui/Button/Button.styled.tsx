@@ -1,5 +1,6 @@
 import styled, { keyframes } from 'styled-components';
 const spin = keyframes`to{transform:rotate(360deg)}`;
+
 export const StyledButton = styled.button`
   display: inline-flex;
   align-items: center;
@@ -25,6 +26,7 @@ export const StyledButton = styled.button`
     outline-offset: 3px;
   }
 `;
+
 export const Spinner = styled.span`
   width: 18px;
   height: 18px;
