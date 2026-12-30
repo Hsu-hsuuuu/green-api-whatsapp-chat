@@ -7,8 +7,9 @@ import { TextField } from '@/components/ui/TextField';
 
 import { initialValues } from './initialValues';
 import { Form } from './NewChatForm.styled';
+import { handlePhonePaste, normalizePhone } from './utils';
 import type { INewChatValues } from './validationSchema';
-import { normalizePhone, validationSchema } from './validationSchema';
+import { validationSchema } from './validationSchema';
 
 interface INewChatForm {
   onCreate: (phone: string) => Promise<void>;
@@ -35,6 +36,7 @@ export const NewChatForm: FC<INewChatForm> = ({ onCreate }) => {
       <TextField
         {...formik.getFieldProps('phone')}
         type="tel"
+        onPaste={event => handlePhonePaste(event, phone => formik.setFieldValue('phone', phone))}
         autoFocus
         autoComplete="off"
         label="Номер WhatsApp"

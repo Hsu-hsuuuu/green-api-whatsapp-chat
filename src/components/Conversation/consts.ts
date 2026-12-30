@@ -1,5 +1,6 @@
 export const statuses = {
   pending: 'Отправляется…',
+  read: 'Прочитано',
   accepted: 'Принято к отправке',
   rejected: 'Ошибка',
   unknown: 'Не подтверждено',

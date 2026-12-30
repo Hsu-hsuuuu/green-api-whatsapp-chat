@@ -3,7 +3,7 @@ import { notificationApi } from '@/api/notifications';
 import { parseIncoming } from '@/api/notifications/utils';
 import type { ICredentials } from '@/api/session/types';
 
-export type IncomingText = NonNullable<ReturnType<typeof parseIncoming>>;
+export type NotificationEvent = NonNullable<ReturnType<typeof parseIncoming>>;
 export interface IQueueState {
   receiptId?: number;
 }
@@ -16,7 +16,7 @@ interface IConsumer {
   credentials: ICredentials;
   queue: IQueueState;
   signal: AbortSignal;
-  apply: (message: IncomingText) => void;
+  apply: (message: NotificationEvent) => void;
   report: (health: IQueueHealth | null) => void;
 }
 

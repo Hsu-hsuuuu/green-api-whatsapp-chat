@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 
 import type { ICredentials } from '@/api/session/types';
-import type { IncomingText, IQueueHealth, IQueueState } from '@/services/notifications';
+import type { IQueueHealth, IQueueState, NotificationEvent } from '@/services/notifications';
 import { startNotifications } from '@/services/notifications';
 
 export const useNotifications = (
   credentials: ICredentials | null,
-  apply: (message: IncomingText) => void,
+  apply: (message: NotificationEvent) => void,
 ) => {
   const [health, report] = useState<IQueueHealth | null>(null);
   const [attempt, setAttempt] = useState(0);

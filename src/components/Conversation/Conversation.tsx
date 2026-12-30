@@ -1,4 +1,4 @@
-import type { FC } from 'react';
+import type { FC, KeyboardEventHandler } from 'react';
 import { useEffect, useRef } from 'react';
 
 import { MessageStatusIcon } from '@/assets/icons';
@@ -40,6 +40,13 @@ export const Conversation: FC<IConversation> = ({ chat, onBack, onEdit, onSend }
     if (list) list.scrollTop = list.scrollHeight;
   }, [messages]);
 
+  const handleKeyDown: KeyboardEventHandler<HTMLTextAreaElement> = event => {
+    if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return;
+    event.preventDefault();
+    if (!event.repeat && !pending && !tooLong && draft.trim())
+      event.currentTarget.form?.requestSubmit();
+  };
+
   return (
     <Panel>
       <Header>
@@ -69,6 +76,7 @@ export const Conversation: FC<IConversation> = ({ chat, onBack, onEdit, onSend }
       >
         <Input
           rows={2}
+          onKeyDown={handleKeyDown}
           placeholder="Сообщение"
           aria-label="Сообщение"
           value={draft}

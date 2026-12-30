@@ -1,1 +1,1 @@
-export const initialValues = { phone: '' };
+export const initialValues = { phone: '+7' };

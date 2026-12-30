@@ -22,14 +22,20 @@ export const parseIncoming = (body: Record<string, unknown>, instance: string) =
   const id = isObject(instanceData) ? instanceData.idInstance : undefined;
   if ((typeof id === 'string' || typeof id === 'number') && String(id) !== instance)
     throw new QueueStopError('Уведомление другого инстанса. Проверьте подключение.');
-  if (typeWebhook !== 'incomingMessageReceived' || id === undefined || String(id) !== instance)
-    return null;
+  if (typeof id !== 'string' && typeof id !== 'number') return null;
+  if (typeof idMessage !== 'string' || !idMessage.trim()) return null;
+  if (
+    typeWebhook === 'outgoingMessageStatus' &&
+    body.status === 'read' &&
+    typeof body.chatId === 'string'
+  ) {
+    return { kind: 'read' as const, sourceChatId: body.chatId, idMessage };
+  }
+  if (typeWebhook !== 'incomingMessageReceived') return null;
   if (
     !isObject(senderData) ||
     typeof senderData.chatId !== 'string' ||
     !isObject(messageData) ||
-    typeof idMessage !== 'string' ||
-    !idMessage.trim() ||
     typeof timestamp !== 'number' ||
     !Number.isSafeInteger(timestamp) ||
     timestamp <= 0 ||
@@ -44,5 +50,11 @@ export const parseIncoming = (body: Record<string, unknown>, instance: string) =
     text = extendedTextMessageData.text;
   if (typeof text !== 'string' || !text.trim()) return null;
 
-  return { sourceChatId: senderData.chatId, idMessage, timestamp: timestamp * 1000, text };
+  return {
+    kind: 'text' as const,
+    sourceChatId: senderData.chatId,
+    idMessage,
+    timestamp: timestamp * 1000,
+    text,
+  };
 };
