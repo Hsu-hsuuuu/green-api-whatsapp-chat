@@ -6,6 +6,9 @@ export const Container = styled.main`
   place-items: center;
   min-height: 100dvh;
   padding: 16px;
+  @media (max-width: 700px) {
+    padding: 0;
+  }
   background:
     radial-gradient(ellipse at 98% 0%, #e0e6ff, transparent 63%),
     radial-gradient(ellipse at 0% 100%, #d1eeed, transparent 70%),

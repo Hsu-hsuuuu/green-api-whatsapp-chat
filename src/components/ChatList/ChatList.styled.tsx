@@ -54,3 +54,16 @@ export const Empty = styled.p`
   color: ${({ theme }) => theme.colors.muted};
   font-size: 14px;
 `;
+
+export const Unread = styled.span`
+  flex: none;
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 22px;
+  font-weight: 600;
+  color: ${({ theme }) => theme.colors.surface};
+  background: ${({ theme }) => theme.colors.accent};
+`;

@@ -3,7 +3,7 @@ import styled from 'styled-components';
 export const Workspace = styled.section<{ $active: boolean }>`
   width: min(100%, 1120px);
   height: min(860px, calc(100dvh - 32px));
-  min-height: 360px;
+  min-height: 0;
   display: grid;
   grid-template-columns: clamp(270px, 31%, 340px) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
@@ -15,6 +15,8 @@ export const Workspace = styled.section<{ $active: boolean }>`
   overflow: hidden;
   box-shadow: 0 14px 60px #2b487017;
   @media (max-width: 700px) {
+    height: 100dvh;
+    border-radius: 0;
     grid-template-columns: minmax(0, 1fr);
     > aside {
       display: ${({ $active }) => ($active ? 'none' : 'flex')};

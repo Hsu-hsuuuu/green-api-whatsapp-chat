@@ -11,7 +11,9 @@ export const theme = {
   },
   fontFamily: 'system-ui, sans-serif',
 } as const;
+
 type AppTheme = typeof theme;
+
 declare module 'styled-components' {
   interface DefaultTheme {
     colors: AppTheme['colors'];

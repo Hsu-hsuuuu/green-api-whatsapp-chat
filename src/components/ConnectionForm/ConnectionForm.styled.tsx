@@ -5,6 +5,9 @@ export const Card = styled.section`
   gap: 17px;
   width: min(100%, 382px);
   min-width: 0;
+  @media (max-width: 700px) {
+    width: min(calc(100% - 32px), 382px);
+  }
   padding: clamp(19px, 5vw, 28px);
   background: ${({ theme }) => theme.colors.surface};
   box-shadow: 0 14px 60px #2b487017;
@@ -44,6 +47,13 @@ export const Cancel = styled.button`
   background: none;
   border: 0;
   color: ${({ theme }) => theme.colors.accent};
+  min-height: 44px;
   cursor: pointer;
-  min-height: 40px;
+  border-radius: 12px;
+
+  &:hover,
+  &:focus-visible {
+    background: ${({ theme }) => theme.colors.field};
+    text-decoration: underline;
+  }
 `;

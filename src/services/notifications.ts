@@ -76,7 +76,7 @@ const consume = async (
   }
 };
 
-// Serialize teardown and startup across workspace remounts, including StrictMode.
+// При повторном монтировании ChatWorkspace, в том числе в StrictMode, ждём завершения предыдущего цикла приёма перед запуском нового.
 let previous = Promise.resolve();
 export const startNotifications = (consumer: IConsumer, api = notificationApi) => {
   previous = previous

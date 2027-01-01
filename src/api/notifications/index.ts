@@ -8,8 +8,10 @@ export const notificationApi = {
 
     return parseReceipt(body);
   },
+
   acknowledge: async (credentials: ICredentials, receiptId: number, signal: AbortSignal) => {
     const body = await apiClient(credentials, 'deleteNotification', signal, receiptId);
+
     if (!body || typeof body !== 'object' || !('result' in body) || body.result !== true)
       throw new Error(invalidResponse);
   },

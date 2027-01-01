@@ -15,4 +15,5 @@ export const validationSchema = Yup.object({
       return /^\+?[\d ()-]+$/.test(value) && /^[1-9]\d{6,14}$/.test(normalizePhone(value));
     }),
 });
+
 export type INewChatValues = Yup.InferType<typeof validationSchema>;

@@ -6,6 +6,7 @@ export const normalizePhone = (value: string) => value.replace(/[ ()-]/g, '').re
 
 const formatPastedPhone = (value: string) => {
   const digits = normalizePhone(value.trim());
+
   if (/^\d{10}$/.test(digits)) return '+7' + digits;
   if (/^[78]\d{10}$/.test(digits)) return '+7' + digits.slice(1);
 
@@ -18,9 +19,13 @@ export const handlePhonePaste = (
 ) => {
   const value = event.clipboardData.getData('text').trim();
   const { value: current, selectionStart, selectionEnd } = event.currentTarget;
+
   if (!value) return;
+
   const replacesNumber = selectionStart === 0 && selectionEnd === current.length;
+
   if (!replacesNumber && current && current !== initialValues.phone) return;
+
   event.preventDefault();
   setPhone(value.startsWith('+') ? value : formatPastedPhone(value));
 };

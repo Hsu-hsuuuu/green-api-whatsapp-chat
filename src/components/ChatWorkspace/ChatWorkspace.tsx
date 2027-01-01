@@ -36,6 +36,7 @@ export const ChatWorkspace: FC<IChatWorkspace> = ({ onDisconnect }) => {
     sendDraft,
     isChecking,
   } = useChats();
+
   const handleCreate = async (phone: string) => {
     await createChat(phone);
     setCreating(false);

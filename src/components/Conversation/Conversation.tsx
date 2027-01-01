@@ -1,5 +1,5 @@
 import type { FC, KeyboardEventHandler } from 'react';
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 
 import { MessageStatusIcon } from '@/assets/icons';
 import { Avatar } from '@/components/ui/Avatar';
@@ -16,8 +16,10 @@ import {
   Hint,
   History,
   Input,
+  Latest,
   Meta,
   Panel,
+  Timeline,
   Warning,
 } from './Conversation.styled';
 
@@ -35,10 +37,21 @@ export const Conversation: FC<IConversation> = ({ chat, onBack, onEdit, onSend }
   const pending = messages.some(message => message.status === 'pending');
   const tooLong = draft.length > maxMessageLength;
 
-  useEffect(() => {
+  const [following, setFollowing] = useState(true);
+
+  const scrollToLatest = () => {
     const list = history.current;
     if (list) list.scrollTop = list.scrollHeight;
-  }, [messages]);
+  };
+
+  useLayoutEffect(() => {
+    if (following) scrollToLatest();
+  }, [messages, following, tooLong]);
+
+  const handleScroll = () => {
+    const list = history.current;
+    if (list) setFollowing(list.scrollHeight - list.clientHeight - list.scrollTop <= 24);
+  };
 
   const handleKeyDown: KeyboardEventHandler<HTMLTextAreaElement> = event => {
     if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return;
@@ -55,22 +68,42 @@ export const Conversation: FC<IConversation> = ({ chat, onBack, onEdit, onSend }
         </Back>
         <Avatar phone={phone} />+{phone}
       </Header>
-      <History ref={history} role="log" aria-label="Переписка">
-        {!messages.length && <Hint>Напишите первое сообщение</Hint>}
-        {messages.map(({ id, text, timestamp, status, error, direction }) => (
-          <Bubble key={id} $incoming={direction === 'incoming'}>
-            {text}
-            <Meta>
-              {time.format(timestamp)}
-              {status && <MessageStatusIcon status={status} label={statuses[status]} />}
-            </Meta>
-            {error && <Warning role="alert">{error}</Warning>}
-          </Bubble>
-        ))}
-      </History>
+      <Timeline>
+        <History
+          tabIndex={0}
+          onScroll={handleScroll}
+          ref={history}
+          role="log"
+          aria-label="Переписка"
+        >
+          {!messages.length && <Hint>Напишите первое сообщение</Hint>}
+          {messages.map(({ id, text, timestamp, status, error, direction }) => (
+            <Bubble key={id} $incoming={direction === 'incoming'}>
+              {text}
+              <Meta>
+                {time.format(timestamp)}
+                {status && <MessageStatusIcon status={status} label={statuses[status]} />}
+              </Meta>
+              {error && <Warning role="alert">{error}</Warning>}
+            </Bubble>
+          ))}
+        </History>
+        {!following && (
+          <Latest
+            type="button"
+            onClick={() => {
+              scrollToLatest();
+              history.current?.focus({ preventScroll: true });
+            }}
+          >
+            К последним ↓
+          </Latest>
+        )}
+      </Timeline>
       <Composer
         onSubmit={event => {
           event.preventDefault();
+          setFollowing(true);
           onSend();
         }}
       >
@@ -81,6 +114,7 @@ export const Conversation: FC<IConversation> = ({ chat, onBack, onEdit, onSend }
           aria-label="Сообщение"
           value={draft}
           aria-invalid={tooLong}
+          aria-describedby={tooLong ? 'message-limit' : undefined}
           onChange={event => onEdit(event.target.value)}
         />
         <Button
@@ -92,7 +126,11 @@ export const Conversation: FC<IConversation> = ({ chat, onBack, onEdit, onSend }
         >
           ↑
         </Button>
-        {tooLong && <Warning role="alert">Максимум {maxMessageLength} символов</Warning>}
+        {tooLong && (
+          <Warning id="message-limit" role="alert">
+            Максимум {maxMessageLength} символов
+          </Warning>
+        )}
       </Composer>
     </Panel>
   );

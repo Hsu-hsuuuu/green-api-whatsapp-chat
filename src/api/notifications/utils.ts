@@ -5,6 +5,7 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
 
 export const parseReceipt = (value: unknown) => {
   if (value === null) return null;
+
   if (
     !isObject(value) ||
     typeof value.receiptId !== 'number' ||
@@ -20,18 +21,24 @@ export const parseReceipt = (value: unknown) => {
 export const parseIncoming = (body: Record<string, unknown>, instance: string) => {
   const { instanceData, senderData, messageData, idMessage, timestamp, typeWebhook } = body;
   const id = isObject(instanceData) ? instanceData.idInstance : undefined;
+
   if ((typeof id === 'string' || typeof id === 'number') && String(id) !== instance)
     throw new QueueStopError('Уведомление другого инстанса. Проверьте подключение.');
+
   if (typeof id !== 'string' && typeof id !== 'number') return null;
+
   if (typeof idMessage !== 'string' || !idMessage.trim()) return null;
+
   if (
     typeWebhook === 'outgoingMessageStatus' &&
-    body.status === 'read' &&
+    (body.status === 'read' || body.status === 'failed' || body.status === 'noAccount') &&
     typeof body.chatId === 'string'
   ) {
-    return { kind: 'read' as const, sourceChatId: body.chatId, idMessage };
+    return { kind: 'status', status: body.status, sourceChatId: body.chatId, idMessage } as const;
   }
+
   if (typeWebhook !== 'incomingMessageReceived') return null;
+
   if (
     !isObject(senderData) ||
     typeof senderData.chatId !== 'string' ||
@@ -42,12 +49,16 @@ export const parseIncoming = (body: Record<string, unknown>, instance: string) =
     timestamp > 8640000000000
   )
     return null;
+
   const { typeMessage, textMessageData, extendedTextMessageData } = messageData;
   let text: unknown;
+
   if (typeMessage === 'textMessage' && isObject(textMessageData))
     text = textMessageData.textMessage;
+
   if (typeMessage === 'extendedTextMessage' && isObject(extendedTextMessageData))
     text = extendedTextMessageData.text;
+
   if (typeof text !== 'string' || !text.trim()) return null;
 
   return {

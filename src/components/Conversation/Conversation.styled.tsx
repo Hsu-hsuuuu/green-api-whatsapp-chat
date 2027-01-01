@@ -27,7 +27,32 @@ export const Back = styled.button`
   font-size: 22px;
   @media (max-width: 700px) {
     display: block;
+    min-width: 44px;
+    min-height: 44px;
   }
+`;
+
+export const Timeline = styled.div`
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+`;
+
+export const Latest = styled.button`
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  white-space: nowrap;
+  border: 0;
+  border-radius: 24px;
+  background: white;
+  color: #2257c7;
+  box-shadow: 0 3px 14px #153d6933;
+  cursor: pointer;
+  font-size: 14px;
 `;
 
 export const History = styled.div`
@@ -36,8 +61,13 @@ export const History = styled.div`
   align-items: flex-end;
   gap: 12px;
   flex: 1;
+  min-width: 0;
   overflow: auto;
-  padding: 20px;
+  overscroll-behavior: contain;
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+  padding: clamp(12px, 3vw, 20px);
 `;
 
 export const Hint = styled.p`
@@ -48,7 +78,9 @@ export const Hint = styled.p`
 
 export const Bubble = styled.div<{ $incoming: boolean }>`
   align-self: ${({ $incoming }) => ($incoming ? 'flex-start' : 'flex-end')};
-  max-width: 85%;
+  flex: none;
+  max-width: min(85%, 65ch);
+  line-height: 1.4;
   padding: 12px 16px;
   border-radius: 18px 18px ${({ $incoming }) => ($incoming ? '18px 4px' : '4px 18px')};
   background: ${({ $incoming }) => ($incoming ? 'white' : '#2257c7')};
@@ -76,7 +108,9 @@ export const Composer = styled.form`
 `;
 
 export const Input = styled.textarea`
+  min-width: 0;
   resize: none;
+  line-height: 1.4;
   width: 100%;
   border: 1px solid #ccd7e6;
   border-radius: 14px;

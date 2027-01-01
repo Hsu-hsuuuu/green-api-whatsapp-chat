@@ -31,6 +31,7 @@ export const checkNotificationSettings = (settings: unknown) => {
   ) {
     throw new Error(invalidResponse);
   }
+
   if (settings.webhookUrl !== '' || settings.incomingWebhook !== 'yes') {
     throw new Error(
       'Включите входящие уведомления и оставьте URL вебхука пустым в настройках инстанса.',

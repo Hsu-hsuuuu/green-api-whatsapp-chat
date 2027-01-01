@@ -19,6 +19,7 @@ export const NewChatForm: FC<INewChatForm> = ({ onCreate }) => {
   const formik = useFormik<INewChatValues>({
     initialValues,
     validationSchema,
+    validateOnBlur: false,
     onSubmit: async ({ phone }, helpers) => {
       try {
         await onCreate(normalizePhone(phone.trim()));
@@ -43,11 +44,13 @@ export const NewChatForm: FC<INewChatForm> = ({ onCreate }) => {
         placeholder="+7 000 000-00-00"
         required
         disabled={formik.isSubmitting}
-        error={formik.touched.phone ? formik.errors.phone : undefined}
+        error={formik.submitCount > 0 ? formik.errors.phone : undefined}
       />
+
       <Button type="submit" isLoading={formik.isSubmitting} loadingText="Проверяем…">
         Создать чат
       </Button>
+
       {formik.isSubmitting && <Skeleton $height="42px" />}
     </Form>
   );

@@ -11,6 +11,7 @@ export const useNotifications = (
   const [health, report] = useState<IQueueHealth | null>(null);
   const [attempt, setAttempt] = useState(0);
   const queue = useRef<IQueueState>({});
+
   useEffect(() => {
     if (!credentials) return;
     const controller = new AbortController();
