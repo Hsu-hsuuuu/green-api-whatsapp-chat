@@ -7,7 +7,7 @@
 - В `src/components/ui/Name/` храним переиспользуемые элементы интерфейса без привязки к конкретному экрану или бизнес-логике. Примеры — `Button`, `TextField`, `Skeleton`. Импортируем из папки элемента, например `@/components/ui/Button`.
 - В `src/components/Name/` храним составные блоки приложения, например `ConnectionForm`, `Content` и `ChatHeader`. Страницы и их компоновку оставляем за пределами `ui/`.
 
-В папке компонента храним `Name.tsx`, `Name.styled.tsx`, тест `Name.test.tsx` и `index.ts` с реэкспортом компонента. Файлы добавляем по мере необходимости. Приватные подкомпоненты оставляем рядом с родителем.
+В папке компонента храним `Name.tsx`, `Name.styled.tsx`, тест `__tests__/Name.test.tsx` и `index.ts` с реэкспортом компонента. Файлы добавляем по мере необходимости. Приватные подкомпоненты оставляем рядом с родителем.
 
 ```tsx
 import type { FC } from 'react';
@@ -62,22 +62,24 @@ export const Container = styled.header`
 
 ## Тесты
 
-Файл теста лежит рядом с исходником и сохраняет регистр имени. Например, `content.tsx` → `content.test.tsx`, `ChatHeader.tsx` → `ChatHeader.test.tsx`, `normalizePhone.ts` → `normalizePhone.test.ts`.
+Для компонентов и модулей используем соседнюю папку `__tests__`. Например, `ChatList.tsx` → `__tests__/ChatList.test.tsx`, `utils.ts` → `__tests__/utils.test.ts`. Корневой тест приложения находится в `src/App.test.tsx`.
 
 Во всём проекте названия всех тестов и групп пишем на английском языке. Правило распространяется на существующие и новые тесты всех видов, включая модульные, компонентные, интеграционные и E2E, независимо от фреймворка и расположения файла. Текст интерфейса в проверках сохраняем на языке приложения.
 
 В Vitest группируем сценарии компонента или функции через `describe`. Внутри каждый `it` описывает одно ожидаемое поведение. Для компонентов используем React Testing Library, для сетевых запросов — MSW с вымышленными данными.
 
 ```tsx
-import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { Content } from './content';
+import { render } from '@/test/utils';
+
+import { Content } from '../Content';
 
 describe('Content', () => {
   it('renders the provided title', () => {
-    render(<Content title="Чаты" />);
-    expect(screen.getByRole('heading', { name: 'Чаты' })).toBeTruthy();
+    const { getByRole } = render(<Content title="Чаты" />);
+
+    expect(getByRole('heading', { name: 'Чаты' })).toBeTruthy();
   });
 });
 ```
