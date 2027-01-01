@@ -18,24 +18,24 @@ See [architecture decisions](design.md) and [browser checks](../../../docs/prefl
 
 ## 2. Session / API
 
-- [ ] 2.1 Implement HTTPS trusted-origin URL construction, fetch client with cancellation, method-specific timeout, guarded parsing and redacted errors.
-- [ ] 2.2 Use React Query over Fetch for explicit connection with no credential caching or replay. Implement state/settings contracts; form validation, connect flow with authorized WhatsApp HTTP configuration, loading/failures; no automatic instance mutation.
-- [ ] 2.3 Isolate credentials and session lifetime; local disconnect aborts requests, resets state; document separate instance/one tab/memory limitation before connect.
+- [x] 2.1 Implement HTTPS trusted-origin URL construction, fetch client with cancellation, method-specific timeout, guarded parsing and redacted errors.
+- [x] 2.2 Use React Query over Fetch for explicit connection with no credential caching or replay. Implement state/settings contracts; form validation, connect flow with authorized WhatsApp HTTP configuration, loading/failures; no automatic instance mutation.
+- [x] 2.3 Isolate credentials and session lifetime; local disconnect aborts requests, resets state; document separate instance/one tab/memory limitation before connect.
 - [ ] 2.4 Test malformed response, wrong creds, notAuthorized, blocked/suspended, CORS-like failure, configuration mismatch, malicious host, stale results/disconnect.
 
 ## 3. Create chat / send
 
-- [ ] 3.1 Implement phone normalization and validation; CheckWhatsapp with string chatId, existsWhatsapp, linked @lid and limit errors; duplicate chats select existing canonical chatId.
-- [ ] 3.2 Implement chat selection and plain-text composer with empty/length validation and captured session/chat; show pending/accepted/error/unknown and keep draft appropriately.
+- [x] 3.1 Implement phone normalization and validation; CheckWhatsapp with string chatId, existsWhatsapp, linked @lid and limit errors; duplicate chats select existing canonical chatId.
+- [x] 3.2 Implement chat selection and plain-text composer with empty/length validation and captured session/chat; show pending/accepted/error/unknown and keep draft appropriately.
 - [ ] 3.3 Test normalized request, unconfirmed recipient, malformed response, duplicate phone/chatId, limits, send success/error/uncertain result, no auto retry, rapid submits, switch/disconnect during request, multiline/emoji.
-- [ ] 3.4 Review message routing and draft isolation when switching chats.
+- [x] 3.4 Review message routing and draft isolation when switching chats.
 
 ## 4. Notification loop
 
-- [ ] 4.1 Implement sequential ReceiveNotification/processing/DeleteNotification service; session/cancellation and single-loop guard; runtime validate text event variants; intentional ignores and dedup.
-- [ ] 4.2 Implement backoff/stop/manual reconnect and ack failure handling, preserving same-session dedup state; safe error UI independent of send operations.
+- [x] 4.1 Implement sequential ReceiveNotification/processing/DeleteNotification service; session/cancellation and single-loop guard; runtime validate text event variants; intentional ignores and dedup.
+- [x] 4.2 Implement backoff/stop/manual reconnect and ack failure handling, preserving same-session dedup state; safe error UI independent of send operations.
 - [ ] 4.3 Test exact order, both empty forms, wrong instance, supported/ignored events, inactive chat, duplicates, malformed envelope/body, ack result false/error, backoff, permanent errors, disconnect during receive/ack/sleep, StrictMode rapid restart and old-session event prevention.
-- [ ] 4.4 Review receive and acknowledgement ordering under cancellation.
+- [x] 4.4 Review receive and acknowledgement ordering under cancellation.
 
 ## 5. UX / acceptance / release
 

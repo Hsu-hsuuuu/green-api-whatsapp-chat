@@ -1,9 +1,12 @@
-import { render, screen } from '@testing-library/react';
-import { expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import App from '@/App';
+import { render } from '@/test/utils';
 
-it('показывает заголовок приложения', () => {
-  render(<App />);
-  expect(screen.getByRole('heading', { name: 'WhatsApp · GREEN-API' })).toBeTruthy();
+describe('App', () => {
+  it('renders the WhatsApp connection heading', () => {
+    const { getByRole } = render(<App />);
+
+    expect(getByRole('heading', { name: 'Подключить WhatsApp' })).toBeTruthy();
+  });
 });

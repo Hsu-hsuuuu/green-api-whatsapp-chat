@@ -11,9 +11,9 @@ Non-goals: full messenger parity, exact copy of the reference UI, real-time sock
 
 ## Architecture decisions
 
-D1: Zustand owns the session, chat list and messages. Keep form inputs and per-chat drafts local. TanStack React Query manages explicit connection, lookup and send operations through hooks. Disable automatic retries, focus refetch and delayed offline replay for these operations. Keep credentials out of query keys, mutation variables, cached results and errors. Clear session data and cancel pending work on disconnect. The receive/ack service owns its own cancellation and retry policy.
-D2: Vite React TS SPA, native Fetch, CSS Modules, global design tokens. Ensure runtime validation with narrow type guards for required response fields. Direct official HTTPS origin from verified cabinet; explicit apiUrl field if required; no unverified cluster derivation. No BFF unless CORS proves need.
-D3: session memory only, known direct chats only. Other events are intentionally discarded and acknowledged under dedicated-instance consent. One tab/client consumes queue; no distributed locking implementation. A second consumer can steal notifications; state lost on reload/logout. This is a material limitation to state in UI before connect and README.
+D1: Zustand owns the session, chat list and messages. Formik manages local form state and Yup validates fields. Keep per-chat drafts local. TanStack React Query manages explicit connection, lookup and send operations through hooks. Disable automatic retries, focus refetch and delayed offline replay for these operations. Keep credentials out of query keys, mutation variables, cached results and errors. Clear session data and cancel pending work on disconnect. The receive/ack service owns its own cancellation and retry policy.
+D2: Vite React TS SPA, native Fetch, styled-components with ThemeProvider, typed design tokens and createGlobalStyle. Ensure runtime validation with narrow type guards for required response fields. Direct official HTTPS origin from verified cabinet; fixed in src/config/api.ts; no unverified cluster derivation. No BFF unless CORS proves need.
+D3: session memory only, known direct chats only. Other events are intentionally discarded and acknowledged under dedicated-instance consent. One tab/client consumes queue; no distributed locking implementation. A second consumer can steal notifications; state lost on reload/logout. This is a material limitation to state in the README setup instructions.
 D4: original styling with the MAX web chat layout as reference: connect form then split chat list / active thread; mobile shows one at a time, accessible controls. Status of accepted API request only. No fake delivery/read checkmarks.
 D5: npm + lockfile; Vitest/RTL/MSW; ESLint/Prettier, TS strict; no router, UI kit or extra production libs. Verify official installed Vite/Node compatibility, pin runtime support in README and lockfile, not speculative versions.
 
@@ -38,7 +38,7 @@ Dependency direction: UI -> hooks/workflows -> API or store, service -> API plus
 
 ## Domain and UI states
 
-- Credentials: idInstance, apiTokenInstance, verified apiUrl; strings, confined to session and not devtools/persist middleware. Opaque session generation/token separate from secret.
+- Credentials: idInstance, apiTokenInstance; strings, confined to session and not devtools/persist middleware. Opaque session generation/token separate from secret.
 - Session: disconnected/connecting/connected; errors separate from notification health (polling/reconnecting/stopped).
 - Chat: chatId string, normalized phone, optional name; selected chatId in shared state.
 - Message: local or server ID, chatId, text, direction incoming/outgoing, timestamp in ms, status pending/accepted/failed/unknown as applicable. Dedup identity (session, chatId, idMessage) for server-accepted/inbound items.
